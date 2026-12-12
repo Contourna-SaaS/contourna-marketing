@@ -55,7 +55,7 @@ function Pencil() {
 
 export function FormBuilder({ duration, onChange }: { duration: boolean; onChange: (value: boolean) => void }) {
   return (
-    <section id="forms" className={styles.section}>
+    <section id="forms" className="overflow-clip bg-c-yellow-light">
       <div className="wrap band product-scene">
         <div className="scene-copy">
           <h2>

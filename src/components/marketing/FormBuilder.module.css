@@ -1,8 +1,3 @@
-.section {
-  overflow: clip;
-  background: color-mix(in srgb, var(--color-c-yellow) 29%, white);
-}
-
 .board {
   width: min(84%, 32rem);
   position: relative;
