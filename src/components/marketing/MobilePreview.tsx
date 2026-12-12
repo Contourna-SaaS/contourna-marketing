@@ -18,11 +18,7 @@ export function MobilePreview({
   return (
     <figure className="handset" data-ui aria-label="Mobile app preview">
       <div className="phone">
-        <div className="flex items-center justify-between text-sm font-semibold">
-          <span>Northline</span>
-          <span className="font-medium text-c-grey">07:30</span>
-        </div>
-        <div role="group" aria-label="Mobile preview" className="mt-5 flex border-b">
+        <div role="group" aria-label="Mobile preview" className="mt-10 flex border-b">
           {["Form", "Manual"].map((label, i) => {
             const Icon = i ? BookOpen : ClipboardList;
             return (
