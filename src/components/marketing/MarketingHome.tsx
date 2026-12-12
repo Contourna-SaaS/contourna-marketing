@@ -22,8 +22,8 @@ function Hero() {
         </div>
         <div className="intro">
           <p>
-            Build forms and schedule checks for each shift. Contourna shows you what’s done, what’s overdue and
-            which readings need a closer look.
+            Schedule checks for each shift. Your team logs the results on their phones, and you can see
+            overdue checks and unusual readings.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
             <SignupLink from="hero" className="action-dark">
@@ -69,7 +69,7 @@ function Footer() {
       <div className="wrap">
         <div className="sendoff">
           <div>
-            <h2>Put Contourna to work.</h2>
+            <h2>Try it with one procedure.</h2>
             <p className="mt-5 text-lg sm:text-xl">Try Control free for {TRIAL_DAYS} days. No card needed.</p>
             <SignupLink from="closing" className="action-dark mt-7">
               Start free trial <ArrowRight size={20} aria-hidden />

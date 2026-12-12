@@ -3,17 +3,17 @@ import { FilePenLine, MessageSquareText, Stamp } from "lucide-react";
 const steps = [
   {
     title: "Built-in editor",
-    text: "Start with a blank document or open Cleo’s draft. Edit the steps and add photos so the next person can see exactly what to do.",
+    text: "Write the steps yourself or edit Cleo’s draft. Add a photo to show where to find the lot number on a bag.",
     icon: FilePenLine,
   },
   {
     title: "Employee suggestions",
-    text: "An operator spots a missing step. They can suggest a change on that section of the document, right where the author needs it.",
+    text: "If someone on shift spots a missing step, they can suggest a change right there in the procedure.",
     icon: MessageSquareText,
   },
   {
     title: "Reviews and approvals",
-    text: "Set the reviewer and review cycle for a whole manual or an individual document. Keep a history of revisions as the work changes.",
+    text: "Choose who reviews each document and how often. You can also set one review schedule for the whole manual.",
     icon: Stamp,
   },
 ];

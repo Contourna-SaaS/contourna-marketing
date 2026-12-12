@@ -1,5 +1,5 @@
 export const description =
-  "Generate manuals and documents with Cleo AI. Complete forms on mobile, track records and forecast production with Contourna’s operations analytics.";
+  "Write procedures with Cleo, schedule checks for each shift and collect results on mobile. See missed checks and track unusual readings in Contourna.";
 
 export const TRIAL_DAYS = 14;
 export const INCLUDED_EDITOR_SEATS = 3;
@@ -13,7 +13,7 @@ export const plans = [
     monthly: 199,
     annualTotal: 1910,
     signupFrom: "pricing-generate",
-    description: "Use AI to generate manuals and documents your team can review and publish.",
+    description: "Draft manuals with Cleo and review them with your team before you publish.",
     features: [
       "Import files from your device, Notion or Google Drive",
       "Build a manual around existing documents",
@@ -27,7 +27,7 @@ export const plans = [
     monthly: 399,
     annualTotal: 3830,
     signupFrom: "pricing-control",
-    description: "Everything in Generate, plus mobile forms, records and operations analytics.",
+    description: "Everything in Generate, plus forms, scheduled checks and reports.",
     features: [
       "Create forms with Cleo’s field suggestions",
       "Assign checks by location, equipment or product",
@@ -40,36 +40,36 @@ export const plans = [
 
 export const faqs = [
   {
-    question: "Can Cleo generate just one document?",
+    question: "Can I write a single procedure without creating a manual?",
     answer:
-      "Yes. Ask for a policy, procedure, work instruction or training document. Cleo asks about missing details and drafts the sections for you to review. For a full manual, you choose which documents to reuse and which ones Cleo should write.",
+      "Yes. Tell Cleo how you do the job and it’ll draft the procedure. You can also ask for a policy, a work instruction or a training document.",
   },
   {
     question: "What can my team do on a phone?",
     answer:
-      "Read manuals and documents and suggest changes in the Contourna app for iOS and Android. With Control, your team can also fill out forms, create records and check analytics on shift.",
+      "On either plan, your team can read documents and suggest changes in the iOS or Android app. Control also lets them fill out forms, submit records and view reports.",
   },
   {
-    question: "Can we bring the documents we already have?",
+    question: "Can we use our existing documents?",
     answer:
-      "Yes. Import from Notion or Google Drive, or upload PDF, DOC, DOCX, Markdown, JPG or PNG files. Contourna can then suggest a manual structure for everything you brought in, saving you from sorting each file by hand.",
+      "Yes. Import from Notion or Google Drive, or upload PDF, DOC, DOCX, Markdown, JPG or PNG files. Contourna can suggest how to organize those files into a manual.",
   },
   {
     question: "Does Contourna certify us to ISO 9001?",
     answer:
-      "No. Certification comes from your auditor. Contourna helps you prepare by keeping document owners, review dates, version history and completed records with each procedure.",
+      "No. Contourna helps you prepare for your audit. You can look up who owns each procedure, when it’s due for review and what’s changed. You can also pull up completed records.",
   },
   {
     question: "Who needs a paid seat?",
-    answer: `Admins use editor seats. Every plan includes ${INCLUDED_EDITOR_SEATS} editor seats, and extra seats are $${EXTRA_SEAT_MONTHLY} CAD billed monthly or $${EXTRA_SEAT_ANNUAL} CAD billed annually. Readers are free. On Control, team members can fill in forms without an editor seat.`,
+    answer: `Admins need an editor seat. Readers are free, and on Control you don’t need a seat to fill out forms. Each plan includes ${INCLUDED_EDITOR_SEATS} editor seats. Each extra seat costs $${EXTRA_SEAT_MONTHLY} CAD a month or $${EXTRA_SEAT_ANNUAL} CAD a year.`,
   },
   {
     question: "Can Cleo publish a procedure?",
     answer:
-      "No. Cleo drafts text and suggests changes. You can accept or reject each suggestion, and a person approves the document before publication.",
+      "No. You decide which edits to accept. Someone on your team has to approve the procedure before it goes live.",
   },
   {
     question: "How does the free trial work?",
-    answer: `Try Control for ${TRIAL_DAYS} days without a card. If you subscribe with at least 48 hours left, your first charge is due when the trial ends. If you subscribe later, you pay at checkout.`,
+    answer: `You can try Control for ${TRIAL_DAYS} days without a credit card. Subscribe with at least 48 hours left and you’ll pay when the trial ends. After that cutoff, you’ll pay at checkout.`,
   },
 ] as const;

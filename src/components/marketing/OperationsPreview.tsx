@@ -16,17 +16,16 @@ export function OperationsPreview() {
       <section id="operations" className="bg-c-yellow">
         <div className="wrap band product-scene reverse" id="mobile">
           <div className="scene-copy">
-            <h2>Contourna on mobile</h2>
+            <h2>Log results on your phone.</h2>
             <p>
-              Fill out forms and create records at the machine with Contourna for iOS and Android. Open the latest
-              manual, read a procedure or suggest a change without leaving the floor.
+              With Contourna for iOS and Android, you can check the latest procedure and fill out the
+              form while you’re at the roaster.
             </p>
             <p>
-              Open the manual to check the procedure, then submit the roast log to see the reading on the control
-              chart.
+              Try submitting the sample roast log. You’ll see the temperature appear on the chart below.
             </p>
             <a href="#analytics" className="nav-link gap-2 underline underline-offset-4">
-              See what the records reveal <ArrowDown size={17} aria-hidden />
+              View the chart <ArrowDown size={17} aria-hidden />
             </a>
           </div>
           <MobilePreview
@@ -40,11 +39,11 @@ export function OperationsPreview() {
         <div className="wrap band">
           <div className="product-scene">
             <h2>
-              Operations <em>analytics.</em>
+              How did <em>the week go?</em>
             </h2>
             <p className="scene-lead">
-              Find missed checks, spot changes in quality and forecast next week’s output. Contourna builds these
-              reports from the records your team creates on shift.
+              Check the cleaning schedule for missed jobs or see why bags needed repacking. You can also use
+              packing records to forecast next week’s output.
             </p>
           </div>
           <AnalyticsPreview key={record.version} temperature={record.temperature} />

@@ -9,7 +9,7 @@ const reports = [
     title: "Coffee packed",
     value: "480 kg",
     caption: "Next week’s forecast",
-    detail: "Use weekly totals from packing records to estimate how many bags to order for the next run.",
+    detail: "Based on the last three weeks, expect to pack 30 kg less than last week.",
     bars: [
       ["3 weeks ago", 450],
       ["2 weeks ago", 480],
@@ -23,7 +23,7 @@ const reports = [
     title: "Scheduled checks this week",
     value: "2 missed",
     caption: "Roaster cleaning",
-    detail: "See which checks are overdue and who completed the rest. Here, the team missed two cleaning checks.",
+    detail: "The team filled out all seven roast logs but missed two cleaning checks.",
     bars: [
       ["Roast logs", 7],
       ["Cleaning", 5],
@@ -38,7 +38,7 @@ const reports = [
     value: "12 bags",
     caption: "Loose seals this week",
     detail:
-      "Count answers across forms to find recurring problems. Loose seals account for more rework than all the other issues combined.",
+      "The team repacked more bags for loose seals than for all other reasons combined.",
     bars: [
       ["Loose seal", 12],
       ["Underweight", 5],
@@ -53,7 +53,7 @@ const reports = [
     value: "8 reports",
     caption: "Packing area this month",
     detail:
-      "Compare what staff and customers report by location. Start with the packing area and read the original observations.",
+      "The packing area had twice as many reports as the warehouse.",
     bars: [
       ["Packing", 8],
       ["Warehouse", 4],

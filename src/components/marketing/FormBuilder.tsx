@@ -59,15 +59,15 @@ export function FormBuilder({ duration, onChange }: { duration: boolean; onChang
       <div className="wrap band product-scene">
         <div className="scene-copy">
           <h2>
-            Build a form <em>for the job.</em>
+            Choose what <em>to record.</em>
           </h2>
           <p>
-            Choose the fields yourself or ask Cleo to suggest them. Collect a photo, a measurement or a checklist
-            response. Decide which readings to track on a control chart.
+            For a roast log, start with the lot number and drop temperature. Add your own fields or ask
+            Cleo for suggestions.
           </p>
-          <p>Schedule checks by location, product or equipment so the right team knows what’s due.</p>
+          <p>You can ask for a photo, include a checklist or track a reading on a control chart.</p>
           <a href="#mobile" className="nav-link gap-2 underline underline-offset-4">
-            Open the form on mobile <ArrowDown size={17} aria-hidden />
+            Try the mobile form <ArrowDown size={17} aria-hidden />
           </a>
         </div>
         <div className={styles.board}>

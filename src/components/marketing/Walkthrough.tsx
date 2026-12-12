@@ -34,13 +34,13 @@ export function Walkthrough() {
       <section className="wrap band product-scene reverse" id="manuals">
         <div className="scene-copy">
           <h2>
-            Generate a <em>full manual.</em>
+            Build <em>your manual.</em>
           </h2>
           <p>
-            Describe what your team does or upload the files you already use. Cleo, Contourna’s AI assistant, maps
-            out the policies, procedures and work instructions your operation needs.
+            Tell Cleo, Contourna’s AI assistant, what your team does. If you already have policies or
+            procedures, upload them too.
           </p>
-          <p>Review the plan, keep the documents that still work and let Cleo draft the missing ones.</p>
+          <p>Cleo suggests an outline. You choose which documents to keep and which ones Cleo should draft.</p>
           <a className="nav-link gap-2 underline underline-offset-4" href="#documents">
             See how Cleo writes a procedure <ArrowDown size={17} aria-hidden />
           </a>
@@ -50,14 +50,14 @@ export function Walkthrough() {
       <section className="wrap band product-scene border-t" id="documents">
         <div className="scene-copy">
           <h2>
-            Draft one <em>document</em> with Cleo.
+            Draft a <em>procedure.</em>
           </h2>
           <p>
-            Need a single procedure? Tell Cleo how the job gets done. When a detail is missing, Cleo asks you about
-            it and works your answer into the draft.
+            Describe the job the way you would to a new hire. Cleo asks about any missing steps and writes up
+            the procedure for you to review.
           </p>
           <a className="nav-link gap-2 underline underline-offset-4" href="#reviews">
-            See how reviews work <ArrowDown size={17} aria-hidden />
+            How reviews work <ArrowDown size={17} aria-hidden />
           </a>
         </div>
         <EditorPreview />
