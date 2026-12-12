@@ -1,0 +1,73 @@
+.board {
+  width: min(84%, 32rem);
+  position: relative;
+  margin: 2.75rem auto 1rem;
+  transform: rotate(2deg);
+  background: var(--color-c-yellow);
+  border: 2px solid;
+  border-radius: 1.3rem;
+  padding: 1.25rem;
+  box-shadow: 6px 7px;
+}
+.board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(currentColor 1px, transparent 1.2px) 0 0 / 6px 6px;
+  clip-path: polygon(0 55%, 100% 90%, 100% 100%, 0 100%);
+}
+.form {
+  position: relative;
+  padding: 3.5rem 2rem 2rem;
+  border: 2px solid;
+  background: white;
+  box-shadow:
+    2px 3px white,
+    4px 5px;
+}
+.clip {
+  position: absolute;
+  top: -3.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11rem;
+}
+.pencil {
+  pointer-events: none;
+  position: absolute;
+  right: -17%;
+  width: 29%;
+  bottom: 4%;
+}
+@media (max-width: 540px) {
+  .board {
+    width: 92%;
+    padding: 0.85rem;
+    font-size: 0.91rem;
+    margin-right: 6%;
+    border-radius: 1rem;
+  }
+  .form {
+    padding: 2.5rem 0.85rem 1rem;
+  }
+  .clip {
+    width: 8rem;
+    top: -2.65rem;
+  }
+  .pencil {
+    width: 22%;
+    right: -10%;
+    bottom: 36%;
+  }
+  .form figcaption span:last-child {
+    font-size: 0.8rem;
+  }
+  .form div {
+    padding-block: 0.95rem;
+    gap: 0.5rem;
+  }
+  .form div svg {
+    width: 18px;
+  }
+}

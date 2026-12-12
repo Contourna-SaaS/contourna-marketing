@@ -1,5 +1,5 @@
 import { MarketingHome } from "@/components/marketing/MarketingHome";
-import { faqs, plans } from "@/components/marketing/content";
+import { description, faqs, plans } from "@/components/marketing/content";
 
 /**
  * Structured data for the two things search engines can act on here: the app
@@ -13,10 +13,9 @@ const structuredData = {
       "@type": "SoftwareApplication",
       name: "Contourna",
       applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
+      operatingSystem: "Web, iOS, Android",
       url: "https://contourna.com",
-      description:
-        "Write policies, procedures, and work instructions faster, keep them current, and collect the records that show the work was done.",
+      description,
       offers: plans.map((plan) => ({
         "@type": "Offer",
         name: plan.name,

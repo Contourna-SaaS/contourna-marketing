@@ -1,118 +1,142 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { useState } from "react";
 
-import { cn } from "@/lib/cn";
-
-import { ANNUAL_DISCOUNT_PERCENT, TRIAL_DAYS, plans } from "./content";
-import { primaryLinkClass, primaryOnColorLinkClass } from "./primitives";
+import {
+  ANNUAL_DISCOUNT_PERCENT,
+  EXTRA_SEAT_ANNUAL,
+  EXTRA_SEAT_MONTHLY,
+  INCLUDED_EDITOR_SEATS,
+  TRIAL_DAYS,
+  plans,
+} from "./content";
+import { primaryLinkClass } from "./primitives";
 import { SignupLink } from "./SignupLink";
 
-type Billing = "monthly" | "annual";
+function PlanArtwork({ control }: { control: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 110 92"
+      className="w-16 shrink-0 xl:w-20"
+      fill="white"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <g transform={control ? "translate(0 16)" : "translate(0 2)"}>
+        <path d="M6 42v10q0 4 4 6l36 19 55-29V36" fill="currentColor" />
+        <path d="M12 38v15l34 19 53-28v-8Z" />
+        <path d="M46 72v-9" />
+        <path d="M10 34 63 6l41 22v8L47 66 8 45q-7-5 2-11Z" fill="var(--color-c-yellow)" />
+        <path d="M10 34 47 54l57-26M47 54v12M18 30l35 19" />
+        {!control && <path d="m42 32 21-11m-14 15 12-6" />}
+      </g>
+      {control && (
+        <g>
+          <path d="M6 29v6l41 22 57-30v-6Z" fill="currentColor" />
+          <path d="M6 29 63 1l41 20-57 30Z" />
+          <path d="m27 29 16 1 15-14 11 3 10-8" fill="none" strokeWidth="3.2" />
+          <circle cx="82" cy="50" r="17" fill="var(--color-c-yellow)" />
+          <path d="m74 50 5 5 10-11" strokeWidth="4" fill="none" />
+        </g>
+      )}
+    </svg>
+  );
+}
 
 export function PricingPlans() {
-  const [billing, setBilling] = useState<Billing>("monthly");
+  const [annual, setAnnual] = useState(false);
+
+  const seatPrice = annual ? EXTRA_SEAT_ANNUAL : EXTRA_SEAT_MONTHLY;
 
   return (
-    <div>
-      <div className="flex justify-center">
-        <div
-          role="group"
-          aria-label="Billing period"
-          className="relative grid grid-cols-2 rounded-full border border-c-brown/10 bg-white p-1 shadow-card"
-        >
-          <span
-            className={cn(
-              "absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-c-brown transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
-              billing === "annual" && "translate-x-full",
-            )}
-            aria-hidden="true"
-          />
-          {(["monthly", "annual"] as const).map((option) => (
-            <button
-              key={option}
-              type="button"
-              aria-pressed={billing === option}
-              onClick={() => setBilling(option)}
-              className={cn(
-                "relative z-10 flex h-10 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors",
-                billing === option ? "text-white" : "text-c-brown hover:text-c-yellow",
-              )}
-            >
-              {option === "monthly" ? "Monthly" : "Annual"}
-              {option === "annual" ? (
-                <span className="rounded-full bg-c-yellow px-2 py-0.5 text-[11px] font-bold text-c-brown">
-                  −{ANNUAL_DISCOUNT_PERCENT}%
-                </span>
-              ) : null}
-            </button>
-          ))}
+    <section id="pricing" className="band" aria-labelledby="pricing-heading">
+      <div className="wrap">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <h2 id="pricing-heading">Pricing</h2>
+            <p className="mt-4 text-c-grey sm:text-lg">
+              Both plans include Cleo, {INCLUDED_EDITOR_SEATS} editors and unlimited readers.
+            </p>
+          </div>
+          <div
+            role="group"
+            aria-label="Billing period"
+            className="inline-flex items-center rounded-xl border border-c-brown/25 bg-white p-1"
+          >
+            {["Monthly", "Annual"].map((label, i) => (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={annual === (i === 1)}
+                onClick={() => setAnnual(i === 1)}
+                className="min-h-11 rounded-lg px-3 text-[15px] font-semibold hover:bg-c-yellow-light aria-pressed:bg-c-brown aria-pressed:text-white sm:px-5"
+              >
+                {label}
+                {i === 1 && (
+                  <span aria-hidden="true" className="ml-2 text-sm font-normal">
+                    −{ANNUAL_DISCOUNT_PERCENT}%
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
         </div>
+        <div className="mt-8 divide-y border-y border-c-brown/30 lg:mt-12">
+          {plans.map((plan) => {
+            const control = plan.name === "Control";
+            const savings = plan.monthly * 12 - plan.annualTotal;
+            return (
+              <article key={plan.name} aria-label={plan.name} className="plan">
+                <div>
+                  <div className="flex items-center gap-4">
+                    <PlanArtwork control={control} />
+                    <h3 className="text-[clamp(2rem,2.8vw,3rem)] font-bold tracking-tight">{plan.name}</h3>
+                  </div>
+                  <p className="mt-3 max-w-[33ch] leading-relaxed text-c-grey lg:text-lg">{plan.description}</p>
+                </div>
+                <ul className="space-y-3">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex gap-3">
+                      <Check
+                        size={18}
+                        strokeWidth={2.6}
+                        className="mt-0.5 shrink-0 rounded bg-c-yellow p-0.5"
+                        aria-hidden
+                      />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <div className="plan-price">
+                  <div aria-live="polite" aria-atomic="true">
+                    <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                      <span className="text-[clamp(2.6rem,3.6vw,4rem)] font-semibold leading-none tracking-tight">
+                        ${annual ? (plan.annualTotal / 12).toFixed(2) : plan.monthly}
+                      </span>
+                      <span className="text-c-grey">CAD / month</span>
+                    </p>
+                    <p className="mt-2 text-sm text-c-grey">
+                      {annual
+                        ? `$${plan.annualTotal.toLocaleString("en-CA")} CAD billed annually`
+                        : `Save $${savings} CAD a year with annual billing`}
+                    </p>
+                  </div>
+                  <SignupLink from={plan.signupFrom} className={control ? primaryLinkClass : "action-dark w-full"}>
+                    Start {TRIAL_DAYS}-day free trial <ArrowRight size={18} aria-hidden />
+                  </SignupLink>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <p className="mt-6 leading-relaxed text-c-grey" aria-live="polite">
+          Each additional editor costs ${seatPrice} CAD per {annual ? "year" : "month"}. Prices exclude tax.
+        </p>
       </div>
-
-      <div className="mt-12 grid gap-6 lg:grid-cols-2">
-        {plans.map((plan) => {
-          const price = billing === "annual" ? (plan.annualTotal / 12).toFixed(2) : plan.monthly;
-          const dark = plan.highlight;
-          return (
-            <article
-              key={plan.name}
-              className={cn(
-                "relative flex flex-col rounded-[2rem] p-8 sm:p-10",
-                dark ? "bg-c-brown text-white shadow-panel" : "border border-c-brown/10 bg-white",
-              )}
-            >
-              <div className="flex items-start justify-between gap-4">
-                <h3 className={cn("text-3xl font-bold tracking-tight", dark ? "text-white" : "text-c-ink")}>{plan.name}</h3>
-                {dark ? (
-                  <span className="rounded-full bg-c-yellow px-3 py-1 text-xs font-semibold text-c-brown">Forms + quality data</span>
-                ) : null}
-              </div>
-              <p className={cn("mt-3 max-w-sm text-[15px] leading-7", dark ? "text-white/65" : "text-c-grey-light")}>
-                {plan.description}
-              </p>
-              <p className="mt-8 flex items-end gap-2">
-                <span className={cn("text-6xl font-extrabold tracking-[-0.04em] tabular-nums", dark ? "text-white" : "text-c-ink")}>
-                  ${price}
-                </span>
-                <span className={cn("pb-2 text-sm font-medium", dark ? "text-white/55" : "text-c-grey-light")}>CAD / month</span>
-                {billing === "annual" ? (
-                  <span className={cn("pb-2 text-sm line-through", dark ? "text-white/35" : "text-c-brown/35")}>${plan.monthly}</span>
-                ) : null}
-              </p>
-              <p className={cn("mt-2 text-sm font-semibold", dark ? "text-c-yellow" : "text-c-brown")}>
-                {billing === "annual"
-                  ? `$${plan.annualTotal.toLocaleString("en-CA")} CAD billed annually. Save about ${ANNUAL_DISCOUNT_PERCENT}%`
-                  : `Or $${plan.annualTotal.toLocaleString("en-CA")} CAD billed annually. Save about ${ANNUAL_DISCOUNT_PERCENT}%`}
-              </p>
-              <ul className={cn("mt-8 space-y-3 border-t pt-8", dark ? "border-white/10" : "border-c-brown/10")}>
-                {plan.features.map((feature) => (
-                  <li key={feature} className={cn("flex gap-3 text-[15px] leading-7", dark ? "text-white/80" : "text-c-brown/80")}>
-                    <span
-                      className={cn(
-                        "mt-1.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full",
-                        dark ? "bg-c-yellow text-c-brown" : "bg-c-yellow-light text-c-brown",
-                      )}
-                    >
-                      <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
-                    </span>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto pt-10">
-                <SignupLink
-                  from={plan.signupFrom}
-                  className={cn(dark ? primaryOnColorLinkClass : primaryLinkClass, "w-full")}
-                >
-                  Start {TRIAL_DAYS}-day free trial
-                </SignupLink>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </div>
+    </section>
   );
 }
