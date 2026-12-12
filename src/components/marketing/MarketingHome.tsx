@@ -79,9 +79,7 @@ function Footer() {
           <OpenManual />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 border-y border-c-brown/30 py-6">
-          <div className="brightness-0">
-            <BrandLogo />
-          </div>
+          <BrandLogo monochrome />
           <nav
             aria-label="Product"
             className="grid w-full grid-cols-2 gap-x-6 sm:flex sm:w-auto sm:flex-wrap xl:gap-7"
