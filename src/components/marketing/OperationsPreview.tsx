@@ -16,9 +16,7 @@ export function OperationsPreview() {
       <section id="operations" className="bg-c-yellow">
         <div className="wrap band product-scene reverse" id="mobile">
           <div className="scene-copy">
-            <h2>
-              On the floor. <em>On your phone.</em>
-            </h2>
+            <h2>Contourna on mobile</h2>
             <p>
               Fill out forms and create records at the machine with Contourna for iOS and Android. Open the latest
               manual, read a procedure or suggest a change without leaving the floor.
