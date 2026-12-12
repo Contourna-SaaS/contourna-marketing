@@ -3,9 +3,8 @@
 import { BookOpen, Check, ClipboardList } from "lucide-react";
 import { useState } from "react";
 import { Roaster } from "./Roaster";
-import { DEMO_READINGS } from "./spc";
 
-const reading = DEMO_READINGS[DEMO_READINGS.length - 1].value;
+const temperature = 212.4;
 
 export function MobilePreview({
   duration,
@@ -14,7 +13,6 @@ export function MobilePreview({
   duration: boolean;
   showReading: (temperature: number) => void;
 }) {
-  const [temperature, setTemperature] = useState(reading);
   const [manual, setManual] = useState(false);
   const [saved, setSaved] = useState(false);
   return (
@@ -54,33 +52,16 @@ export function MobilePreview({
             </>
           ) : (
             <>
-              <h3 className="mt-6 text-2xl font-bold tracking-tight">{saved ? "Record created" : "Roast log"}</h3>
+              <h3 className="mt-6 text-2xl font-bold tracking-tight">Roast log</h3>
               <Roaster />
               <dl className="mb-5 divide-y">
                 <div className="flex justify-between gap-2 py-3">
                   <dt>Lot number</dt>
                   <dd className="font-bold">NR-025</dd>
                 </div>
-                <div className="flex items-center justify-between gap-1 py-1">
-                  <dt>{saved ? "Drop temperature" : <label htmlFor="sample-temp">Drop temperature</label>}</dt>
-                  <dd className="font-bold">
-                    {saved ? (
-                      temperature + "°C"
-                    ) : (
-                      <select
-                        className="min-h-11 rounded border border-c-brown/30 bg-c-yellow-light px-1"
-                        id="sample-temp"
-                        value={temperature}
-                        onChange={(event) => setTemperature(Number(event.target.value))}
-                      >
-                        {[208.7, 212.4, reading].map((value) => (
-                          <option value={value} key={value}>
-                            {value}°C
-                          </option>
-                        ))}
-                      </select>
-                    )}
-                  </dd>
+                <div className="flex justify-between gap-2 py-3">
+                  <dt>Drop temperature</dt>
+                  <dd className="font-bold">{temperature}°C</dd>
                 </div>
                 {duration && (
                   <div className="flex justify-between gap-2 py-3">
@@ -89,30 +70,21 @@ export function MobilePreview({
                   </div>
                 )}
               </dl>
-              <button
-                className="action-dark mt-auto w-full"
-                onClick={() => {
-                  if (!saved) showReading(temperature);
-                  setSaved(!saved);
-                }}
-                type="button"
-              >
-                {saved ? (
-                  "Edit record"
-                ) : (
-                  <>
-                    Submit record <Check size={19} aria-hidden />
-                  </>
-                )}
-              </button>
-              {saved && (
-                <a
-                  href="#quality"
-                  onClick={() => showReading(temperature)}
-                  className="nav-link mt-1 justify-center underline underline-offset-4"
+              {saved ? (
+                <p className="mt-auto flex min-h-14 items-center justify-center gap-2 font-semibold">
+                  <Check size={19} aria-hidden /> Record submitted
+                </p>
+              ) : (
+                <button
+                  className="action-dark mt-auto w-full"
+                  onClick={() => {
+                    showReading(temperature);
+                    setSaved(true);
+                  }}
+                  type="button"
                 >
-                  View on chart
-                </a>
+                  Submit record <Check size={19} aria-hidden />
+                </button>
               )}
             </>
           )}

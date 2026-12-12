@@ -14,17 +14,16 @@ function Hero() {
     <section className="cover">
       <div className="wrap hero">
         <h1>
-          From a prompt
-          <br />
-          to a manual.
+          Turn procedures <br />
+          into daily checks.
         </h1>
         <div className="drawing">
           <ManualArtwork />
         </div>
         <div className="intro">
           <p>
-            Cleo, Contourna’s AI assistant, drafts your operations manual or a single document. Run checks on
-            mobile and spot quality issues as the records come in.
+            Build forms and schedule checks for each shift. Contourna shows you what’s done, what’s overdue and
+            which readings need a closer look.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
             <SignupLink from="hero" className="action-dark">

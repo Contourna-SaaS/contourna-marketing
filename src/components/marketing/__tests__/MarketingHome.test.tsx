@@ -38,10 +38,16 @@ describe("marketing homepage", () => {
     fireEvent.click(phone.getByRole("button", { name: "Manual" }));
     expect(phone.getByText("Team suggestion")).toBeInTheDocument();
     fireEvent.click(phone.getByRole("button", { name: "Form" }));
-    fireEvent.change(phone.getByRole("combobox"), { target: { value: "208.7" } });
+    expect(phone.queryByRole("combobox")).not.toBeInTheDocument();
+    expect(phone.getByText("212.4°C")).toBeInTheDocument();
     fireEvent.click(phone.getByRole("button", { name: "Submit record" }));
-    expect(phone.getByText("Record created")).toBeInTheDocument();
-    expect(screen.getByText("0.7°C below the usual range")).toBeInTheDocument();
+    expect(phone.getByText("Record submitted")).toBeInTheDocument();
+    expect(phone.getAllByRole("button")).toHaveLength(2);
+    expect(phone.queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.getByText("Within the usual range")).toBeInTheDocument();
+    fireEvent.click(phone.getByRole("button", { name: "Manual" }));
+    fireEvent.click(phone.getByRole("button", { name: "Form" }));
+    expect(phone.getByText("Record submitted")).toBeInTheDocument();
     for (const [label, title] of [
       ["Forecasting", "Coffee packed"],
       ["Routines", "Scheduled checks this week"],
@@ -52,7 +58,7 @@ describe("marketing homepage", () => {
       expect(screen.getByText(title)).toBeInTheDocument();
     }
     fireEvent.click(screen.getByRole("button", { name: "SPC charts" }));
-    expect(screen.getByRole("slider")).toHaveValue("208.7");
+    expect(screen.getByRole("slider")).toHaveValue("212.4");
   });
 
   it("plots an example reading against the usual range and resets simulated drift", () => {

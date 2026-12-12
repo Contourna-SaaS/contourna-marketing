@@ -24,7 +24,7 @@ export function OperationsPreview() {
               manual, read a procedure or suggest a change without leaving the floor.
             </p>
             <p>
-              Try it here. Pick a drop temperature and submit the roast log to see your reading on the control
+              Open the manual to check the procedure, then submit the roast log to see the reading on the control
               chart.
             </p>
             <a href="#analytics" className="nav-link gap-2 underline underline-offset-4">

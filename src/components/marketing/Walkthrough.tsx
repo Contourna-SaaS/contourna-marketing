@@ -37,8 +37,8 @@ export function Walkthrough() {
             Generate a <em>full manual.</em>
           </h2>
           <p>
-            Describe what your team does or upload the files you already use. Cleo maps out the policies,
-            procedures and work instructions your operation needs.
+            Describe what your team does or upload the files you already use. Cleo, Contourna’s AI assistant, maps
+            out the policies, procedures and work instructions your operation needs.
           </p>
           <p>Review the plan, keep the documents that still work and let Cleo draft the missing ones.</p>
           <a className="nav-link gap-2 underline underline-offset-4" href="#documents">

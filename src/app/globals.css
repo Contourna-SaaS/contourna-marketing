@@ -43,7 +43,7 @@
     text-wrap: balance;
   }
   h1 {
-    font-size: min(6.28vw, 6.25rem);
+    font-size: min(5.85vw, 5.9rem);
     line-height: 0.98;
   }
   h2 {
@@ -138,9 +138,9 @@
   grid-area: 1/2/3/3;
   position: relative;
   align-self: center;
-  width: 111%;
-  margin-left: -6%;
-  margin-block: -11%;
+  width: 100%;
+  margin-left: 4%;
+  margin-block: -9%;
 }
 .manual-art {
   width: 100%;
@@ -237,7 +237,7 @@
   }
   .hero h1 {
     align-self: start;
-    font-size: min(12vw, 4.75rem);
+    font-size: min(11vw, 4.65rem);
     line-height: 0.99;
   }
   .intro {
