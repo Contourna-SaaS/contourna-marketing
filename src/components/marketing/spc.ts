@@ -23,12 +23,11 @@ export interface Violation {
   detail: string;
 }
 
-export const DEMO_LIMITS: Limits = { mean: 12.4, ucl: 13.6, lcl: 11.2 };
-
-/** Twenty roast durations (minutes); reading #18 breaks the upper limit. */
+// Northline demo roast log, in chronological order. The limits come from the demo chart.
+export const DEMO_LIMITS: Limits = { mean: 212.4, ucl: 215.3, lcl: 209.4 };
 export const DEMO_READINGS: Reading[] = [
-  12.2, 12.7, 12.1, 12.5, 12.8, 12.0, 12.3, 12.6, 11.8, 12.3, 12.6, 12.7, 12.2, 12.5, 12.9, 12.1, 12.5, 14.2,
-  12.3, 12.6,
+  211.5, 212.4, 211.4, 211.2, 211.8, 212.4, 212.7, 211.5, 211, 211.2, 211.6, 213, 211.3, 212.7, 212.3, 212.4,
+  211.5, 212.4, 212.8, 212.2, 210.9, 212, 213, 212.4, 221.4,
 ].map((value, index) => ({ id: index + 1, value }));
 
 const RUN_LENGTH = 9;
@@ -45,7 +44,7 @@ export function detectViolations(readings: Reading[], limits: Limits): Violation
         rule: 1,
         ids: [reading.id],
         title: `One point beyond the ${above ? "upper" : "lower"} control limit`,
-        detail: `Reading #${reading.id} at ${reading.value.toFixed(1)} min sits ${above ? "above the UCL" : "below the LCL"} of ${(above ? limits.ucl : limits.lcl).toFixed(1)} min.`,
+        detail: `Reading #${reading.id} at ${reading.value.toFixed(1)} °C sits ${above ? "above the UCL" : "below the LCL"} of ${(above ? limits.ucl : limits.lcl).toFixed(1)} °C.`,
       });
     }
   }
@@ -109,7 +108,12 @@ export function detectViolations(readings: Reading[], limits: Limits): Violation
  * Every reading stays above the mean, so a full run also trips the
  * nine-in-a-row rule on the way up.
  */
-export function driftReading(step: number, total: number, limits: Limits = DEMO_LIMITS, random: () => number = Math.random) {
+export function driftReading(
+  step: number,
+  total: number,
+  limits: Limits = DEMO_LIMITS,
+  random: () => number = Math.random,
+) {
   const start = limits.mean + 0.15;
   const end = limits.ucl + 0.45;
   const value = sampleReading(start + (end - start) * (step / total), 0.06, random);

@@ -1,196 +1,6 @@
-import {
-  BarChart3,
-  Bot,
-  CalendarClock,
-  CheckCircle2,
-  ClipboardCheck,
-  Gauge,
-  History,
-  LineChart,
-  ListChecks,
-  Mic,
-  Package,
-  Repeat,
-  ShieldCheck,
-  FilePen,
-  MessageSquareText,
-  Table2,
-} from "lucide-react";
+export const description =
+  "Generate manuals and documents with Cleo AI. Complete forms on mobile, track records and forecast production with Contourna’s operations analytics.";
 
-/**
- * Every claim on this page maps to shipped product behaviour. When a feature
- * changes in `contourna-frontend` / `contourna-backend`, change it here too:
- * the marketing copy is the contract we show prospects before they sign up.
- */
-
-
-/**
- * The four tiers a manual is built from, worded as the product words them in
- * the manual contents view.
- */
-export const manualTiers = [
-  {
-    level: "Level 1",
-    title: "Policy",
-    role: "Why",
-    description: "Sets the direction and explains what your organization expects.",
-  },
-  {
-    level: "Level 2",
-    title: "Procedures",
-    role: "Who · When · Where",
-    description: "Makes responsibilities, timing, and locations clear.",
-  },
-  {
-    level: "Level 3",
-    title: "Work instructions",
-    role: "How",
-    description: "Shows people exactly how to complete a specific task.",
-  },
-  {
-    level: "Level 4",
-    title: "Forms & proofs",
-    role: "Evidence",
-    description: "Captures the records that show the work was completed.",
-  },
-] as const;
-
-
-/**
- * Wording follows the Import Documents screen: files, Notion, or Drive; each
- * file is either converted to an editable document or kept as uploaded; and
- * everything lands as a draft.
- */
-export const importFormats = ["PDF", "DOC", "DOCX", "MD", "JPG", "PNG"] as const;
-
-export const importModes = [
-  {
-    title: "Convert to editable",
-    description:
-      "Convert PDF, DOCX, or Markdown into an editable document while keeping your original wording. The layout may change.",
-  },
-  {
-    title: "Upload original",
-    description: "Keep the original file and its layout exactly as they are.",
-  },
-] as const;
-
-
-export const reviewCadences = ["Monthly", "Quarterly", "Semi-annual", "Annual"] as const;
-
-/** The three outcomes a reviewer can record, per DocumentReviewDisposition. */
-export const reviewDispositions = [
-  { title: "Approve without changes", detail: "It is current and ready as written." },
-  { title: "Approve with changes", detail: "Approve it and send minor findings to the owner." },
-  { title: "Request revision", detail: "Send it back with the changes that must be made." },
-] as const;
-
-export const reviewReasons = [
-  "Process change",
-  "Audit finding",
-  "Incident or corrective action",
-  "Regulatory change",
-] as const;
-
-
-export const formFieldTypes = [
-  "Text",
-  "Long text",
-  "Number",
-  "Duration",
-  "Checkbox",
-  "Dropdown",
-  "Date",
-  "Section",
-  "Quality metric",
-] as const;
-
-export const scheduleCadences = [
-  "Daily",
-  "Twice daily",
-  "Weekly",
-  "Twice weekly",
-  "Monthly",
-  "Specific dates",
-  "As needed",
-] as const;
-
-
-export const spcCapabilities = [
-  {
-    icon: LineChart,
-    title: "Control charts",
-    description:
-      "Turn any quality metric into a chart with its mean and calculated control limits.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Rule detection",
-    description:
-      "See Nelson and Western Electric rule violations on the exact points that triggered them.",
-  },
-  {
-    icon: BarChart3,
-    title: "Capability",
-    description: "Follow Cp, Cpk, mean, and standard deviation as new records come in.",
-  },
-  {
-    icon: MessageSquareText,
-    title: "Plain-language explanations",
-    description:
-      "Read what the chart says about stability, trends, and capability, and what to check next.",
-  },
-] as const;
-
-
-export const operationsFacts = [
-  {
-    icon: Gauge,
-    title: "Equipment",
-    description: "Give each machine its forms, a history of every check, its files, and the manuals that cover it.",
-  },
-  {
-    icon: Package,
-    title: "Products & batches",
-    description:
-      "Keep a register of what you make and the checks each product needs, with batch or lot fields you can make required on your forms.",
-  },
-] as const;
-
-
-export const steps = [
-  {
-    icon: FilePen,
-    title: "Draft",
-    description:
-      "Import an existing file or describe what you need. Contourna gives you a structured draft to work from.",
-  },
-  {
-    icon: ClipboardCheck,
-    title: "Review",
-    description:
-      "Let the people doing the work flag anything that is out of date. Reviewers can apply, edit, or reject each suggestion in context.",
-  },
-  {
-    icon: History,
-    title: "Publish",
-    description:
-      "Approve the document and make it live. Employees always see the current version, while older revisions and the reason for each change stay on record.",
-  },
-  {
-    icon: ListChecks,
-    title: "Record",
-    description:
-      "Assign the matching form on a schedule. Each submission stays tied to the document and feeds the metrics you track.",
-  },
-] as const;
-
-
-/**
- * Mirrors the Stripe CAD catalog v1 in `contourna-backend`
- * (`scripts/stripe-setup.sh`): 199 / 399 monthly, 20% off annual, 39 per extra
- * editor seat, 3 seats included, 14-day trial.
- */
 export const TRIAL_DAYS = 14;
 export const INCLUDED_EDITOR_SEATS = 3;
 export const EXTRA_SEAT_MONTHLY = 39;
@@ -203,71 +13,63 @@ export const plans = [
     monthly: 199,
     annualTotal: 1910,
     signupFrom: "pricing-generate",
-    description: "For teams that need one place to write, organize, review, and control their documents.",
+    description: "Use AI to generate manuals and documents your team can review and publish.",
     features: [
-      "Policies, procedures, work instructions, training",
-      "Manuals that keep every document in the right order",
-      "AI drafting, rewriting, and dictation",
-      "Import from files, Notion, and Google Drive",
-      "Suggestions, scheduled reviews, and revision history",
-      `${INCLUDED_EDITOR_SEATS} editor seats and unlimited free readers`,
+      "Import files from your device, Notion or Google Drive",
+      "Build a manual around existing documents",
+      "Draft policies, procedures and training with Cleo",
+      "Schedule reviews and track every revision",
+      "Read documents and suggest edits on mobile",
     ],
-    highlight: false,
   },
   {
     name: "Control",
     monthly: 399,
     annualTotal: 3830,
     signupFrom: "pricing-control",
-    description: "For teams that also need forms, records, and quality data to show the process is working.",
+    description: "Everything in Generate, plus mobile forms, records and operations analytics.",
     features: [
-      "Everything in Generate",
-      "AI-assisted form builder",
-      "Form assignments and schedules",
-      "Operations: locations, equipment, and products",
-      "Records kept with the document they support",
-      "SPC charts with Nelson and Western Electric rules",
-      "Cp, Cpk, and plain-language SPC explanations",
+      "Create forms with Cleo’s field suggestions",
+      "Assign checks by location, equipment or product",
+      "Submit records on mobile and track missed checks",
+      "Flag unusual readings on control charts",
+      "Forecast weekly output from completed records",
     ],
-    highlight: true,
   },
 ] as const;
 
-
 export const faqs = [
   {
-    question: "Does Contourna certify us to ISO 9001?",
+    question: "Can Cleo generate just one document?",
     answer:
-      "No. Certification comes from your auditor. Contourna helps you put the pieces auditors look for in place: controlled documents with owners, scheduled reviews, a complete revision history, and records tied to the right procedure.",
+      "Yes. Ask for a policy, procedure, work instruction or training document. Cleo asks about missing details and drafts the sections for you to review. For a full manual, you choose which documents to reuse and which ones Cleo should write.",
   },
   {
-    question: "Who needs a paid seat?",
+    question: "What can my team do on a phone?",
     answer:
-      `Only the people who write and approve documents need a paid seat. Every plan includes ${INCLUDED_EDITOR_SEATS} editor seats, and extra seats are $${EXTRA_SEAT_MONTHLY} CAD billed monthly or $${EXTRA_SEAT_ANNUAL} CAD billed annually. Everyone else can read published documents, fill forms, and suggest changes for free.`,
+      "Read manuals and documents and suggest changes in the Contourna app for iOS and Android. With Control, your team can also fill out forms, create records and check analytics on shift.",
   },
   {
     question: "Can we bring the documents we already have?",
     answer:
-      "Yes. Upload Word or PDF files individually or in a batch, or import from Notion and Google Drive. Contourna can then suggest a manual structure for everything you brought in, saving you from sorting each file by hand.",
+      "Yes. Import from Notion or Google Drive, or upload PDF, DOC, DOCX, Markdown, JPG or PNG files. Contourna can then suggest a manual structure for everything you brought in, saving you from sorting each file by hand.",
   },
   {
-    question: "Does the AI publish anything on its own?",
+    question: "Does Contourna certify us to ISO 9001?",
     answer:
-      "No. AI output starts as a draft or a tracked suggestion on a specific section. A person decides what to keep and approves the document before it is published.",
+      "No. Certification comes from your auditor. Contourna helps you prepare by keeping document owners, review dates, version history and completed records with each procedure.",
+  },
+  {
+    question: "Who needs a paid seat?",
+    answer: `Admins use editor seats. Every plan includes ${INCLUDED_EDITOR_SEATS} editor seats, and extra seats are $${EXTRA_SEAT_MONTHLY} CAD billed monthly or $${EXTRA_SEAT_ANNUAL} CAD billed annually. Readers are free. On Control, team members can fill in forms without an editor seat.`,
+  },
+  {
+    question: "Can Cleo publish a procedure?",
+    answer:
+      "No. Cleo drafts text and suggests changes. You can accept or reject each suggestion, and a person approves the document before publication.",
   },
   {
     question: "How does the free trial work?",
-    answer:
-      `Start your ${TRIAL_DAYS}-day trial with no card. You get the full Control plan. Choose a plan any time before the trial ends, and your first charge is on the day it ends.`,
+    answer: `Try Control for ${TRIAL_DAYS} days without a card. If you subscribe with at least 48 hours left, your first charge is due when the trial ends. If you subscribe later, you pay at checkout.`,
   },
-] as const;
-
-
-export const editorHighlights = [
-  { icon: Bot, label: "Highlight a passage and ask for a rewrite" },
-  { icon: Mic, label: "Dictate directly into any section" },
-  { icon: Table2, label: "Tables, images, and diagrams" },
-  { icon: Repeat, label: "Reusable document templates" },
-  { icon: CalendarClock, label: "Section-by-section navigation" },
-  { icon: CheckCircle2, label: "See every AI edit before accepting it" },
 ] as const;

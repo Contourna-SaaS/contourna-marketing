@@ -1,683 +1,131 @@
-import {
-  CalendarClock,
-  CheckCircle2,
-  ClipboardCheck,
-  FileUp,
-  Layers,
-  Plus,
-  type LucideIcon,
-} from "lucide-react";
-import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
-
+import { ArrowRight, Plus } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
-import { cn } from "@/lib/cn";
-
-import { AiRewriteDemo } from "./AiRewriteDemo";
-import {
-  EXTRA_SEAT_MONTHLY,
-  EXTRA_SEAT_ANNUAL,
-  INCLUDED_EDITOR_SEATS,
-  TRIAL_DAYS,
-  editorHighlights,
-  faqs,
-  formFieldTypes,
-  importFormats,
-  importModes,
-  operationsFacts,
-  reviewCadences,
-  reviewDispositions,
-  reviewReasons,
-  scheduleCadences,
-  spcCapabilities,
-  steps,
-} from "./content";
-import { FormBuilderDemo } from "./FormBuilderDemo";
-import { HeroIllustration, SpotIllustration } from "./Illustrations";
-import { ManualStack } from "./ManualStack";
-import { OperationsDemo } from "./OperationsDemo";
-import {
-  ButtonArrow,
-  Eyebrow,
-  Illustration,
-  Section,
-  TagList,
-  appUrl,
-  buttonBase,
-  displayHeadingClass,
-  loginUrl,
-  primaryLinkClass,
-  primaryOnColorLinkClass,
-  secondaryLinkClass,
-} from "./primitives";
+import { TRIAL_DAYS, faqs } from "./content";
+import { ManualArtwork } from "./ManualArtwork";
+import { OpenManual } from "./OpenManual";
 import { PricingPlans } from "./PricingPlans";
+import { appUrl, loginUrl } from "./primitives";
 import { SignupLink } from "./SignupLink";
-import type { SignupSource } from "./signupLinks";
 import { SiteHeader } from "./SiteHeader";
-import { SpcChartDemo } from "./SpcChartDemo";
-
-const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
-
-function CheckList({ items, tone = "light" }: { items: readonly string[]; tone?: "light" | "dark" }) {
-  return (
-    <ul className="mt-8 space-y-3.5">
-      {items.map((item) => (
-        <li
-          key={item}
-          className={cn("flex gap-3 text-[15px] leading-7", tone === "dark" ? "text-white/75" : "text-c-brown/80")}
-        >
-          <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-c-yellow" aria-hidden="true" />
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
+import { Walkthrough } from "./Walkthrough";
 
 function Hero() {
   return (
-    <section aria-labelledby="hero-heading" className="bg-c-off-white">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-28 sm:px-8 sm:pt-36 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-6">
-        <div className="flex flex-col gap-7">
-          <h1
-            id="hero-heading"
-            className="animate-rise text-[clamp(2.75rem,6vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-c-ink"
-          >
-            Manuals, forms and operations{" "}
-            <span className="box-decoration-clone bg-[linear-gradient(transparent_62%,#fbcb5c_62%,#fbcb5c_92%,transparent_92%)]">
-              in one place.
-            </span>
-          </h1>
-          <p className="animate-rise max-w-[520px] text-[17px] leading-[1.7] text-[#6b6450]" style={delay(160)}>
-            Write policies, procedures, and work instructions with AI. Build the forms your team fills in, schedule
-            checks for your locations, equipment, and products, and keep the completed records with the documents
-            they belong to.
-          </p>
-          <div className="animate-rise flex flex-col gap-3 sm:flex-row" style={delay(240)}>
-            <SignupLink from="hero" className={primaryLinkClass}>
-              Start free trial
-              <ButtonArrow />
-            </SignupLink>
-            <a href="#pricing" className={secondaryLinkClass}>
-              See pricing
-            </a>
-          </div>
+    <section className="cover">
+      <div className="wrap hero">
+        <h1>
+          From a prompt
+          <br />
+          to a manual.
+        </h1>
+        <div className="drawing">
+          <ManualArtwork />
         </div>
-        <div className="animate-rise mx-auto w-full max-w-xl lg:max-w-none" style={delay(200)}>
-          <HeroIllustration />
+        <div className="intro">
+          <p>
+            Cleo, Contourna’s AI assistant, drafts your operations manual or a single document. Run checks on
+            mobile and spot quality issues as the records come in.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
+            <SignupLink from="hero" className="action-dark">
+              Start free trial <ArrowRight size={20} aria-hidden="true" />
+            </SignupLink>
+            <p className="text-[15px] font-medium">{TRIAL_DAYS} days free. No card needed.</p>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-
-function ImportBand() {
-  return (
-    <Section id="documents" className="bg-white">
-      <div className="grid items-start gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <div className="reveal">
-          <SpotIllustration name="documents" className="-ml-3 mb-6" />
-          <Eyebrow>Start where you are</Eyebrow>
-          <h2 className={cn(displayHeadingClass, "mt-6 text-c-ink")}>Bring the documents you already have</h2>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-c-grey-light">
-            Import files from your computer, Notion, or Google Drive. They arrive as drafts, ready to update.
-          </p>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            {importModes.map((mode) => (
-              <div key={mode.title} className="rounded-2xl border border-c-brown/10 bg-c-off-white p-5">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-c-yellow text-c-brown">
-                    <FileUp className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <p className="text-[15px] font-semibold text-c-ink">{mode.title}</p>
-                </div>
-                <p className="mt-2.5 text-sm leading-6 text-c-grey-light">{mode.description}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-4 flex items-start gap-3 rounded-2xl bg-c-yellow-light p-4">
-            <Layers className="mt-0.5 h-5 w-5 shrink-0 text-c-brown" aria-hidden="true" />
-            <p className="text-sm leading-6 text-c-brown">
-              Once the import is done, Contourna suggests a manual structure based on what each document covers.
-            </p>
-          </div>
-          <div className="mt-8">
-            <TagList label="Supported files" items={importFormats} />
-          </div>
-          <SignupLink from="import" className={cn(primaryLinkClass, "mt-10")}>
-            Import your documents
-          </SignupLink>
-        </div>
-        <div className="reveal lg:sticky lg:top-28">
-          <Illustration
-            src="/images/illustrations/illo-import.png"
-            alt="Illustration of the Contourna Import Documents screen with tabs for Files, Notion, and Google Drive, a drop zone for PDF, DOCX, MD, and PNG files, and imported documents arriving as drafts"
-            width={1200}
-            height={720}
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
-        </div>
-      </div>
-    </Section>
-  );
-}
-
-
-function Manuals() {
-  return (
-    <Section className="overflow-x-clip bg-c-off-white">
-      <div className="reveal max-w-3xl">
-        <Eyebrow>Manuals</Eyebrow>
-        <h2 className={cn(displayHeadingClass, "mt-6 text-c-ink")}>Organize your documents into manuals</h2>
-        <p className="mt-6 text-lg leading-8 text-c-grey-light">
-          Each manual has four levels: the policy, the procedures that support it, the instructions
-          people follow, and the forms that capture the work. Employees can find what they need, and auditors
-          can see how everything connects.
-        </p>
-      </div>
-      <div className="mt-14">
-        <ManualStack />
-      </div>
-    </Section>
-  );
-}
-
-
-function Writing() {
-  return (
-    <Section className="bg-white">
-      <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
-        <div className="reveal">
-          <Eyebrow>Writing</Eyebrow>
-          <h2 className={cn(displayHeadingClass, "mt-6 text-c-ink")}>Write a first draft with AI</h2>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-c-grey-light">
-            Describe what you need or start with an existing document. When the wording needs work, highlight the
-            passage, ask for a change, and review the result before it touches your document.
-          </p>
-          <CheckList
-            items={[
-              "Rewrite a selected passage without losing the surrounding context.",
-              "See every change before you accept or discard it.",
-              "Keep policies, procedures, and instructions consistent.",
-            ]}
-          />
-          <ul className="mt-8 grid gap-2 sm:grid-cols-2">
-            {editorHighlights.map(({ icon: Icon, label }) => (
-              <li
-                key={label}
-                className="flex items-center gap-3 rounded-xl border border-c-brown/10 bg-c-off-white px-3.5 py-2.5 text-sm font-medium text-c-brown"
-              >
-                <Icon className="h-4 w-4 shrink-0 text-c-brown/60" aria-hidden="true" />
-                {label}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="reveal">
-          <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.14em] text-c-brown/50">Try it</p>
-          <AiRewriteDemo />
-        </div>
-      </div>
-    </Section>
-  );
-}
-
-
-function StickyRow({
-  copy,
-  figure,
-  reverse = false,
-}: {
-  copy: ReactNode;
-  figure: ReactNode;
-  reverse?: boolean;
-}) {
-  return (
-    <div
-      className={cn(
-        "grid items-start gap-12 lg:gap-16",
-        reverse ? "lg:grid-cols-[1.15fr_0.85fr]" : "lg:grid-cols-[0.85fr_1.15fr]",
-      )}
-    >
-      <div className={cn("reveal lg:sticky lg:top-28", reverse && "lg:order-2")}>{copy}</div>
-      <div className={cn("reveal", reverse && "lg:order-1")}>{figure}</div>
-    </div>
-  );
-}
-
-function ReviewCard({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: ReactNode }) {
-  return (
-    <article className="rounded-3xl border border-c-brown/10 bg-white p-7">
-      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-c-yellow text-c-brown">
-        <Icon className="h-5 w-5" aria-hidden="true" />
-      </span>
-      <h3 className="mt-5 text-lg font-semibold text-c-ink">{title}</h3>
-      <div className="mt-4">{children}</div>
-    </article>
-  );
-}
-
-function Reviews() {
-  return (
-    <Section id="reviews" className="bg-c-off-white">
-      <StickyRow
-        copy={
-          <>
-            <SpotIllustration name="reviews" className="-ml-3 mb-6" />
-            <Eyebrow>Review &amp; approve</Eyebrow>
-            <h2 className={cn(displayHeadingClass, "mt-6 text-c-ink")}>
-              Collect suggestions from the people doing the work
-            </h2>
-            <p className="mt-6 text-lg leading-8 text-c-grey-light">
-              Anyone can flag a step that no longer matches the work. Reviewers see the suggestion beside the exact
-              section it affects, with the context they need to decide what changes.
-            </p>
-            <CheckList
-              items={[
-                "Keep suggestions attached to the section they affect.",
-                "See what changed and why before publishing.",
-                "Move through long documents one section at a time.",
-              ]}
-            />
-          </>
-        }
-        figure={
-          <Illustration
-            src="/images/illustrations/illo-suggestion.png"
-            alt="Illustration of a maple latte work instruction where a barista files a Missing suggestion against the Tools section, marks it as required, and sends it to the review queue"
-            width={1200}
-            height={888}
-            sizes="(max-width: 1024px) 100vw, 58vw"
-          />
-        }
-      />
-
-      <div className="mt-28">
-        <StickyRow
-          reverse
-          copy={
-            <>
-              <Eyebrow>Review cycles</Eyebrow>
-              <h2 className={cn(displayHeadingClass, "mt-6 text-c-ink")}>
-                Schedule reviews so documents stay up to date
-              </h2>
-              <p className="mt-6 text-lg leading-8 text-c-grey-light">
-                Choose how often each document should be reviewed and Contourna puts it in the queue at the right
-                time. Reviewers can record findings on the exact section they affect and close the review with a
-                decision.
-              </p>
-              <CheckList
-                items={[
-                  "See upcoming and overdue reviews in one queue.",
-                  "Start a review early when a process changes.",
-                  "Keep every finding and review round on record.",
-                  "Record why each published revision was made.",
-                ]}
-              />
-            </>
-          }
-          figure={
-            <Illustration
-              src="/images/illustrations/illo-review-cycle.png"
-              alt="Illustration of a quarterly review cadence timeline with the next review due in five days, above a work instruction in review showing its reviewer, owner, due date, and findings"
-              width={1440}
-              height={900}
-              sizes="(max-width: 1024px) 100vw, 58vw"
-            />
-          }
-        />
-      </div>
-
-      <div className="mt-20 grid gap-5 lg:grid-cols-2">
-        <ReviewCard icon={ClipboardCheck} title="Three ways to close a review">
-          <ul className="space-y-3">
-            {reviewDispositions.map((disposition) => (
-              <li key={disposition.title} className="text-sm leading-6">
-                <span className="font-semibold text-c-brown">{disposition.title}</span>
-                <span className="block text-c-grey-light">{disposition.detail}</span>
-              </li>
-            ))}
-          </ul>
-        </ReviewCard>
-        <ReviewCard icon={CalendarClock} title="A cadence and a reason for every document">
-          <TagList label="Review cadence" items={reviewCadences} />
-          <div className="mt-5">
-            <TagList label="Reason on the record" items={reviewReasons} />
-          </div>
-        </ReviewCard>
-      </div>
-    </Section>
-  );
-}
-
-
-function FormsBand() {
-  return (
-    <Section id="forms" className="bg-white">
-      <div className="reveal max-w-4xl">
-        <SpotIllustration name="forms" className="-ml-3 mb-6" />
-        <Eyebrow>Forms &amp; records</Eyebrow>
-        <h2 className={cn(displayHeadingClass, "mt-6 text-c-ink")}>
-          Describe the form you need and Contourna builds it
-        </h2>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-c-brown/75">
-          Start with a short description and get a form with the right fields, sections, and quality metrics. Make any
-          changes, publish it, and assign it on a schedule so every completed check is recorded.
-        </p>
-      </div>
-
-      <div className="mt-16">
-        <FormBuilderDemo />
-      </div>
-
-      <div className="mt-24 grid gap-12 border-t border-c-brown/10 pt-12 lg:grid-cols-[1.2fr_1fr_1fr]">
-        <CheckList
-          items={[
-            "Ask the assistant to add, edit, or reorder fields. You approve every change.",
-            "Assign a form to individuals or entire departments.",
-            "See which scheduled submissions were missed.",
-            "Keep each record attached to the procedure it supports.",
-          ]}
-        />
-        <div className="lg:pt-8">
-          <TagList label="Field types" items={formFieldTypes} />
-        </div>
-        <div className="lg:pt-8">
-          <TagList label="Schedules" items={scheduleCadences} />
-        </div>
-      </div>
-      <SignupLink from="forms" className={cn(primaryLinkClass, "mt-12")}>
-        Start free trial
-      </SignupLink>
-    </Section>
-  );
-}
-
-
-function Operations() {
-  return (
-    <Section id="operations" className="bg-c-off-white">
-      <div className="reveal grid gap-6 lg:grid-cols-2 lg:items-end">
-        <div>
-          <SpotIllustration name="operations" className="-ml-3 mb-6" />
-          <Eyebrow>Operations</Eyebrow>
-          <h2 className={cn(displayHeadingClass, "mt-6 text-c-ink")}>Assign checks to your locations, equipment, and products</h2>
-        </div>
-        <p className="text-lg leading-8 text-c-grey-light lg:pb-2">
-          Add your locations, equipment, and products, then assign the forms each one needs. Checks are organized by
-          site, and each one goes to the team or person who does it.
-        </p>
-      </div>
-      <div className="reveal mt-14">
-        <OperationsDemo />
-      </div>
-      <div className="mt-5 grid gap-5 md:grid-cols-2">
-        {operationsFacts.map(({ icon: Icon, title, description }) => (
-          <article key={title} className="reveal flex gap-4 rounded-3xl border border-c-brown/10 bg-white p-6">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-c-yellow text-c-brown">
-              <Icon className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div>
-              <h3 className="text-lg font-semibold text-c-ink">{title}</h3>
-              <p className="mt-1.5 text-[15px] leading-7 text-c-grey-light">{description}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
-
-function QualityData() {
-  return (
-    <Section id="quality" className="bg-white">
-      <div className="reveal grid gap-6 lg:grid-cols-2 lg:items-end">
-        <div>
-          <Eyebrow>Quality data</Eyebrow>
-          <h2 className={cn(displayHeadingClass, "mt-6 text-c-ink")}>Spot when a process starts to drift</h2>
-        </div>
-        <p className="text-lg leading-8 text-c-grey-light lg:pb-2">
-          Mark a number or duration field as a quality metric and each submission updates its control chart. Contourna calculates
-          the limits, checks standard SPC rules, and explains what the pattern means in plain language.
-        </p>
-      </div>
-      <div className="reveal mt-14">
-        <SpcChartDemo />
-      </div>
-      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {spcCapabilities.map(({ icon: Icon, title, description }) => (
-          <div key={title} className="reveal rounded-3xl border border-c-brown/10 bg-c-off-white p-6">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-c-yellow text-c-brown">
-              <Icon className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <h3 className="mt-5 font-semibold text-c-ink">{title}</h3>
-            <p className="mt-2 text-sm leading-6 text-c-grey-light">{description}</p>
-          </div>
-        ))}
-      </div>
-      <p className="mt-6 text-sm text-c-grey-light">Included in the Control plan.</p>
-    </Section>
-  );
-}
-
-
-function HowItWorks() {
-  return (
-    <Section id="how-it-works" className="bg-c-off-white">
-      <div className="grid items-start gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <div className="lg:sticky lg:top-28">
-          <Eyebrow>How it works</Eyebrow>
-          <h2 className={cn(displayHeadingClass, "mt-6 text-c-ink")}>From first draft to completed record</h2>
-          <p className="mt-6 text-lg leading-8 text-c-brown/80">
-            Draft a document, review it, publish it, then collect the records that show it&apos;s being followed.
-          </p>
-          <SignupLink
-            from="how-it-works"
-            className={cn(
-              buttonBase,
-              "mt-10 bg-c-brown text-white hover:bg-c-yellow hover:text-c-brown focus-visible:ring-c-brown focus-visible:ring-offset-c-off-white",
-            )}
-          >
-            Start free trial
-          </SignupLink>
-        </div>
-
-        <div className="rail relative pl-12 sm:pl-16">
-          <div className="absolute bottom-6 left-[1.1rem] top-6 w-0.5 bg-c-brown/15 sm:left-[1.6rem]" aria-hidden="true">
-            <div className="rail-fill h-full w-full bg-c-brown" />
-          </div>
-          <ol className="space-y-6">
-            {steps.map((step, index) => {
-              const Icon = step.icon;
-              return (
-                <li key={step.title} className="reveal relative">
-                  <span
-                    className="absolute -left-12 top-7 flex h-9 w-9 items-center justify-center rounded-full bg-c-brown text-c-yellow ring-4 ring-c-off-white sm:-left-16 sm:h-[3.25rem] sm:w-[3.25rem]"
-                    aria-hidden="true"
-                  >
-                    <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
-                  </span>
-                  <div className="rounded-[1.75rem] bg-white p-7 text-c-ink shadow-card sm:p-9">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="text-3xl font-bold tracking-tight sm:text-4xl">{step.title}</h3>
-                      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-c-brown/50">Step {index + 1}</span>
-                    </div>
-                    <p className="mt-4 max-w-xl text-[15px] leading-7 text-c-brown/75">{step.description}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-      </div>
-    </Section>
-  );
-}
-
-
-function Pricing() {
-  return (
-    <Section id="pricing" className="bg-white">
-      <div className="reveal mx-auto max-w-3xl text-center">
-        <div className="flex justify-center">
-          <Eyebrow>Pricing</Eyebrow>
-        </div>
-        <h2 className={cn(displayHeadingClass, "mt-6 text-c-ink")}>Two plans, both with a {TRIAL_DAYS}-day free trial</h2>
-        <p className="mt-6 text-lg leading-8 text-c-grey-light">
-          No card needed. All prices are in CAD. Both plans include {INCLUDED_EDITOR_SEATS} editor seats and unlimited
-          readers and form users.
-        </p>
-      </div>
-      <div className="mt-12">
-        <PricingPlans />
-      </div>
-      <p className="mt-8 text-center text-sm leading-7 text-c-grey-light">
-        Extra editor seats are ${EXTRA_SEAT_MONTHLY} CAD billed monthly or ${EXTRA_SEAT_ANNUAL} CAD billed annually.
-        Manage plans and seats in Billing settings; cancel through the billing portal.
-      </p>
-    </Section>
-  );
-}
-
-
-
 function Faq() {
   return (
-    <Section id="faq" className="bg-white">
-      <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <Eyebrow>Questions</Eyebrow>
-          <h2 className={cn(displayHeadingClass, "mt-6 text-c-ink")}>Frequently asked questions</h2>
-          <p className="mt-6 max-w-md text-lg leading-8 text-c-grey-light">
-            Have another question?{" "}
-            <a
-              href="mailto:hello@contourna.com"
-              className="font-semibold text-c-brown underline decoration-c-yellow decoration-2 underline-offset-4 hover:text-c-yellow"
-            >
-              Email us
-            </a>{" "}
-            and we&apos;ll get back to you.
-          </p>
+    <section id="faq" className="bg-white">
+      <div className="wrap band grid items-start gap-8 lg:grid-cols-[2fr_3fr]">
+        <div>
+          <h2>Questions?</h2>
+          <a className="nav-link underline underline-offset-4" href="mailto:info@contourna.com">
+            info@contourna.com
+          </a>
         </div>
-        <div className="border-t border-c-brown/15">
-          {faqs.map((faq) => (
-            <details key={faq.question} className="faq group border-b border-c-brown/15">
-              <summary className="flex cursor-pointer list-none items-center gap-5 py-6 text-left text-lg font-semibold text-c-ink transition-colors marker:content-none hover:text-c-brown [&::-webkit-details-marker]:hidden">
-                <span className="flex-1">{faq.question}</span>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-c-brown/15 transition-all duration-300 group-open:rotate-45 group-open:border-c-yellow group-open:bg-c-yellow group-hover:border-c-yellow">
-                  <Plus className="h-4 w-4" aria-hidden="true" />
-                </span>
+        <div>
+          {faqs.map(({ question, answer }) => (
+            <details key={question} className="group open:bg-white open:rounded-lg">
+              <summary className="flex items-center justify-between gap-6 py-4 px-2 text-lg font-medium marker:content-none hover:underline">
+                {question}
+                <Plus className="shrink-0 group-open:rotate-45" size={20} aria-hidden="true" />
               </summary>
-              <p className="max-w-2xl pb-7 text-[15px] leading-7 text-c-grey-light">{faq.answer}</p>
+              <p className="max-w-[60ch] px-2 pb-5 leading-7 text-c-grey">{answer}</p>
             </details>
           ))}
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
-
-const footerLinkClass = "text-white/70 transition-colors hover:text-c-yellow";
-
-const footerColumns: {
-  title: string;
-  links: ({ label: string; href: string } | { label: string; signupFrom: SignupSource })[];
-}[] = [
-  {
-    title: "Product",
-    links: [
-      { label: "Documents", href: "/#documents" },
-      { label: "Reviews", href: "/#reviews" },
-      { label: "Forms", href: "/#forms" },
-      { label: "Operations", href: "/#operations" },
-      { label: "Quality data", href: "/#quality" },
-    ],
-  },
-  {
-    title: "Get started",
-    links: [
-      { label: "Pricing", href: "/#pricing" },
-      { label: "FAQ", href: "/#faq" },
-    ],
-  },
-  {
-    title: "Account",
-    links: [
-      { label: "Log in", href: loginUrl },
-      { label: "Start free trial", signupFrom: "footer" },
-      { label: "Contact", href: "mailto:hello@contourna.com" },
-    ],
-  },
-];
-
 function Footer() {
   return (
-    <footer className="bg-c-brown text-white">
-      <div className="mx-auto max-w-7xl px-5 pt-16 sm:px-8 sm:pt-20">
-        <div className="grid items-center gap-10 border-b border-white/10 pb-14 lg:grid-cols-[1fr_auto]">
-          <div className="max-w-xl">
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Try Contourna free for {TRIAL_DAYS} days
-            </h2>
-            <p className="mt-3 text-[15px] leading-7 text-white/60">
-              Import your existing documents, set up your first manual, and invite your team. No card needed.
-            </p>
-            <SignupLink from="closing" className={cn(primaryOnColorLinkClass, "mt-7")}>
-              Start free trial
+    <footer className="bg-c-yellow">
+      <div className="wrap">
+        <div className="sendoff">
+          <div>
+            <h2>Put Contourna to work.</h2>
+            <p className="mt-5 text-lg sm:text-xl">Try Control free for {TRIAL_DAYS} days. No card needed.</p>
+            <SignupLink from="closing" className="action-dark mt-7">
+              Start free trial <ArrowRight size={20} aria-hidden />
             </SignupLink>
           </div>
-          <Image
-            src="/images/illustrations/footer-illustration.svg"
-            alt=""
-            width={520}
-            height={360}
-            className="hidden h-auto w-80 lg:block"
-          />
+          <OpenManual />
         </div>
-
-        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
-          <div>
-            <BrandLogo variant="light" />
-            <p className="mt-4 max-w-xs text-sm leading-6 text-white/55">
-              Manuals, forms, and operations in one place.
-            </p>
+        <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 border-y border-c-brown/30 py-6">
+          <div className="brightness-0">
+            <BrandLogo />
           </div>
-          {footerColumns.map((column) => (
-            <nav key={column.title} aria-label={column.title}>
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/40">{column.title}</p>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    {"signupFrom" in link ? (
-                      <SignupLink from={link.signupFrom} className={footerLinkClass}>
-                        {link.label}
-                      </SignupLink>
-                    ) : (
-                      <a href={link.href} className={footerLinkClass}>
-                        {link.label}
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+          <nav
+            aria-label="Product"
+            className="grid w-full grid-cols-2 gap-x-6 sm:flex sm:w-auto sm:flex-wrap xl:gap-7"
+          >
+            <a className="nav-link" href="#manuals">
+              Manuals
+            </a>
+            <a className="nav-link" href="#documents">
+              Cleo AI
+            </a>
+            <a className="nav-link" href="#reviews">
+              Reviews
+            </a>
+            <a className="nav-link" href="#forms">
+              Forms
+            </a>
+            <a className="nav-link" href="#mobile">
+              Mobile app
+            </a>
+            <a className="nav-link" href="#analytics">
+              Analytics
+            </a>
+            <a className="nav-link" href="#pricing">
+              Pricing
+            </a>
+            <a className="nav-link" href="#faq">
+              FAQ
+            </a>
+            <a className="nav-link" href={loginUrl}>
+              Log in
+            </a>
+            <a className="nav-link" href="mailto:info@contourna.com">
+              Contact
+            </a>
+          </nav>
         </div>
-
-        <div className="flex flex-col items-start justify-between gap-3 border-t border-white/10 py-6 text-xs text-white/45 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Contourna. All rights reserved.</p>
-          <p className="flex gap-6">
-            <a href={`${appUrl}/terms`} className="transition-colors hover:text-c-yellow">
-              Terms
-            </a>
-            <a href={`${appUrl}/privacy`} className="transition-colors hover:text-c-yellow">
-              Privacy
-            </a>
-          </p>
+        <div className="flex flex-wrap items-center gap-x-4 py-4 text-sm">
+          <span className="mr-auto">© {new Date().getFullYear()} Contourna</span>
+          <a className="nav-link" href={appUrl + "/terms"}>
+            Terms
+          </a>
+          <a className="nav-link" href={appUrl + "/privacy"}>
+            Privacy
+          </a>
         </div>
       </div>
     </footer>
@@ -686,22 +134,15 @@ function Footer() {
 
 export function MarketingHome() {
   return (
-    <div className="min-h-screen bg-c-off-white [&_h1]:text-balance [&_h2]:text-balance [&_h3]:text-balance [&_p]:text-pretty">
+    <>
       <SiteHeader />
       <main>
         <Hero />
-        <ImportBand />
-        <Manuals />
-        <Writing />
-        <Reviews />
-        <FormsBand />
-        <Operations />
-        <QualityData />
-        <HowItWorks />
-        <Pricing />
+        <Walkthrough />
+        <PricingPlans />
         <Faq />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
