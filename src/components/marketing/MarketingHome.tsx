@@ -133,7 +133,7 @@ export function MarketingHome() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="top">
         <Hero />
         <Walkthrough />
         <PricingPlans />

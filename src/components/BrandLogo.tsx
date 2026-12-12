@@ -1,8 +1,11 @@
-import Link from "next/link";
-
-export function BrandLogo({ monochrome = false }: { monochrome?: boolean }) {
+export function BrandLogo({ monochrome = false, onClick }: { monochrome?: boolean; onClick?: () => void }) {
   return (
-    <Link href="/" className="inline-flex size-11 shrink-0 items-center" aria-label="Contourna home">
+    <a
+      href="#top"
+      onClick={onClick}
+      className="inline-flex size-11 shrink-0 items-center"
+      aria-label="Contourna home"
+    >
       <svg className="w-10 sm:w-11" viewBox="0 0 45.2 36.15" aria-hidden="true">
         <path
           fill={monochrome ? "currentColor" : "var(--color-c-yellow)"}
@@ -10,6 +13,6 @@ export function BrandLogo({ monochrome = false }: { monochrome?: boolean }) {
         />
         <rect fill="currentColor" x="36.17" y="27.11" width="9.03" height="9.04" />
       </svg>
-    </Link>
+    </a>
   );
 }

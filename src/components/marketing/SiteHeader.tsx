@@ -35,7 +35,7 @@ export function SiteHeader() {
       }}
     >
       <div className="wrap flex items-center gap-3 py-3 lg:gap-6 lg:py-4 xl:gap-14">
-        <BrandLogo />
+        <BrandLogo onClick={() => setOpen(false)} />
         <button
           ref={toggle}
           type="button"

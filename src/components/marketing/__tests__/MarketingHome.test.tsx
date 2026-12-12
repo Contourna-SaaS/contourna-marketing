@@ -113,6 +113,18 @@ describe("marketing homepage", () => {
     );
   });
 
+  it("links both logos to the top and closes the mobile menu on home navigation", () => {
+    render(<MarketingHome />);
+    const logos = screen.getAllByRole("link", { name: "Contourna home" });
+    expect(logos).toHaveLength(2);
+    for (const logo of logos) expect(logo).toHaveAttribute("href", "#top");
+    const menu = screen.getByRole("button", { name: "Open menu" });
+    fireEvent.click(menu);
+    expect(menu).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(logos[0]);
+    expect(menu).toHaveAttribute("aria-expanded", "false");
+  });
+
   it("retains legacy deep links and gives each on-page link a destination", () => {
     render(<MarketingHome />);
     for (const id of [
