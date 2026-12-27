@@ -125,6 +125,25 @@ describe("marketing homepage", () => {
     expect(menu).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("shows App Store and Google Play links alongside the real app mockups", () => {
+    render(<MarketingHome />);
+    const appStore = screen.getByRole("link", { name: "Download on the App Store — Contourna" });
+    const googlePlay = screen.getByRole("link", { name: "Get it on Google Play — Contourna" });
+    expect(appStore).toHaveAttribute("href", "https://apps.apple.com/app/contourna/id6809119330");
+    expect(appStore).toHaveAttribute("target", "_blank");
+    expect(appStore).toHaveAttribute("rel", "noopener noreferrer");
+    expect(googlePlay).toHaveAttribute(
+      "href",
+      "https://play.google.com/store/apps/details?id=com.contourna.mobile",
+    );
+    expect(googlePlay).toHaveAttribute("target", "_blank");
+    expect(googlePlay).toHaveAttribute("rel", "noopener noreferrer");
+    expect(screen.getByAltText(/iPhone app Home screen/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/iPhone app showing Cleo/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/iPad app showing the operations manual/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/iPad app showing a two-column daily cleaning checklist/i)).toBeInTheDocument();
+  });
+
   it("retains legacy deep links and gives each on-page link a destination", () => {
     render(<MarketingHome />);
     for (const id of [

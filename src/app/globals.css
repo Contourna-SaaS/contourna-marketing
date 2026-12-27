@@ -603,6 +603,40 @@
 #operations {
   overflow: clip;
 }
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.35rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: 10px;
+  background: var(--color-c-brown);
+  color: white;
+  transition:
+    background 0.18s,
+    transform 0.18s;
+}
+.store-badge:hover {
+  background: var(--color-c-grey);
+  transform: translateY(-2px);
+}
+.store-badge:focus-visible {
+  outline-color: var(--color-c-brown);
+}
+.device-frame {
+  overflow: hidden;
+  border: 6px solid var(--color-c-brown);
+  background: var(--color-c-off-white);
+  box-shadow:
+    3px 2px white,
+    7px 5px var(--color-c-brown);
+}
+.device-frame-phone {
+  border-radius: 1.85rem;
+}
+.device-frame-tablet {
+  border-radius: 1.35rem;
+}
 .phone {
   display: flex;
   flex-direction: column;
