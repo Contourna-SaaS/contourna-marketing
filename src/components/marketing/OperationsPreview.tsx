@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { FormBuilder } from "./FormBuilder";
+import { MobileAppGallery, StoreBadges } from "./MobileAppShowcase";
 import { MobilePreview } from "./MobilePreview";
 import { AnalyticsPreview } from "./AnalyticsPreview";
 import { DEMO_READINGS } from "./spc";
@@ -18,12 +19,13 @@ export function OperationsPreview() {
           <div className="scene-copy">
             <h2>Log results on your phone.</h2>
             <p>
-              With Contourna for iOS and Android, you can check the latest procedure and fill out the
-              form while you’re at the roaster.
+              With Contourna for iOS, iPadOS and Android, your team can check the latest procedure, ask
+              Cleo, and fill out forms right on the floor.
             </p>
             <p>
               Try submitting the sample roast log. You’ll see the temperature appear on the chart below.
             </p>
+            <StoreBadges className="mt-6" />
             <a href="#analytics" className="nav-link gap-2 underline underline-offset-4">
               View the chart <ArrowDown size={17} aria-hidden />
             </a>
@@ -34,6 +36,7 @@ export function OperationsPreview() {
             showReading={(temperature) => setRecord({ temperature, version: record.version + 1 })}
           />
         </div>
+        <MobileAppGallery />
       </section>
       <section id="analytics" className="instrument">
         <div className="wrap band">
