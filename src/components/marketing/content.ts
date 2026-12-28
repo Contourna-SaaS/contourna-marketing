@@ -61,7 +61,7 @@ export const faqs = [
   },
   {
     question: "Who needs a paid seat?",
-    answer: `Admins need an editor seat. Readers are free, and on Control you don’t need a seat to fill out forms. Each plan includes ${INCLUDED_EDITOR_SEATS} editor seats. Each extra seat costs $${EXTRA_SEAT_MONTHLY} CAD a month or $${EXTRA_SEAT_ANNUAL} CAD a year.`,
+    answer: `Admins need an editor seat. Members are free, and on Control they don’t need a seat to fill out forms. Each plan includes ${INCLUDED_EDITOR_SEATS} editor seats. Each extra seat costs $${EXTRA_SEAT_MONTHLY} CAD a month or $${EXTRA_SEAT_ANNUAL} CAD a year.`,
   },
   {
     question: "Can Cleo publish a procedure?",

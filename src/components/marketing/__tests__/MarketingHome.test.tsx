@@ -86,6 +86,10 @@ describe("marketing homepage", () => {
     expect(control).toHaveTextContent("Create forms with Cleo");
     expect(generate).toHaveTextContent("Save $478 CAD");
     expect(control).toHaveTextContent("Save $958 CAD");
+    expect(pricing.getByText(/Both plans include Cleo, 3 editors and unlimited Members\./)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Members are free, and on Control they don’t need a seat to fill out forms\./),
+    ).toBeInTheDocument();
     expect(pricing.getByText(/Each additional editor/)).toHaveTextContent("$39 CAD per month");
     fireEvent.click(pricing.getByRole("button", { name: "Annual" }));
     expect(pricing.getByText(/Each additional editor/)).toHaveTextContent("$374 CAD per year");

@@ -59,7 +59,7 @@ export function PricingPlans() {
           <div>
             <h2 id="pricing-heading">Pricing</h2>
             <p className="mt-4 text-c-grey sm:text-lg">
-              Both plans include Cleo, {INCLUDED_EDITOR_SEATS} editors and unlimited readers.
+              Both plans include Cleo, {INCLUDED_EDITOR_SEATS} editors and unlimited Members.
             </p>
           </div>
           <div
