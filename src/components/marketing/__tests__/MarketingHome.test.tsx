@@ -86,13 +86,17 @@ describe("marketing homepage", () => {
     expect(control).toHaveTextContent("Create forms with Cleo");
     expect(generate).toHaveTextContent("Save $478 CAD");
     expect(control).toHaveTextContent("Save $958 CAD");
-    expect(pricing.getByText(/Both plans include Cleo, 3 editors and unlimited Members\./)).toBeInTheDocument();
     expect(
-      screen.getByText(/Members are free, and on Control they don’t need a seat to fill out forms\./),
+      pricing.getByText(/Both plans include Cleo, 5 Manager or Admin seats \(in any mix\) and unlimited Members\./),
     ).toBeInTheDocument();
-    expect(pricing.getByText(/Each additional editor/)).toHaveTextContent("$39 CAD per month");
+    expect(
+      screen.getByText(
+        /Managers and Admins need a paid seat\. Members are free, and on Control they don’t need a seat to fill out forms\. Each plan includes 5 Manager or Admin seats, in any mix\./,
+      ),
+    ).toBeInTheDocument();
+    expect(pricing.getByText(/Each additional Manager or Admin seat/)).toHaveTextContent("$39 CAD per month");
     fireEvent.click(pricing.getByRole("button", { name: "Annual" }));
-    expect(pricing.getByText(/Each additional editor/)).toHaveTextContent("$374 CAD per year");
+    expect(pricing.getByText(/Each additional Manager or Admin seat/)).toHaveTextContent("$374 CAD per year");
     expect(pricing.queryByText(/Save /)).not.toBeInTheDocument();
   });
 
