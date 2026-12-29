@@ -2,7 +2,7 @@ export const description =
   "Write procedures with Cleo, schedule checks for each shift and collect results on mobile. See missed checks and track unusual readings in Contourna.";
 
 export const TRIAL_DAYS = 14;
-export const INCLUDED_EDITOR_SEATS = 3;
+export const INCLUDED_EDITOR_SEATS = 5;
 export const EXTRA_SEAT_MONTHLY = 39;
 export const EXTRA_SEAT_ANNUAL = 374;
 export const ANNUAL_DISCOUNT_PERCENT = 20;
@@ -61,7 +61,7 @@ export const faqs = [
   },
   {
     question: "Who needs a paid seat?",
-    answer: `Admins need an editor seat. Members are free, and on Control they don’t need a seat to fill out forms. Each plan includes ${INCLUDED_EDITOR_SEATS} editor seats. Each extra seat costs $${EXTRA_SEAT_MONTHLY} CAD a month or $${EXTRA_SEAT_ANNUAL} CAD a year.`,
+    answer: `Managers and Admins need a paid seat. Members are free, and on Control they don’t need a seat to fill out forms. Each plan includes ${INCLUDED_EDITOR_SEATS} Manager or Admin seats, in any mix. Each extra seat costs $${EXTRA_SEAT_MONTHLY} CAD a month or $${EXTRA_SEAT_ANNUAL} CAD a year.`,
   },
   {
     question: "Can Cleo publish a procedure?",

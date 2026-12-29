@@ -59,7 +59,7 @@ export function PricingPlans() {
           <div>
             <h2 id="pricing-heading">Pricing</h2>
             <p className="mt-4 text-c-grey sm:text-lg">
-              Both plans include Cleo, {INCLUDED_EDITOR_SEATS} editors and unlimited Members.
+              Both plans include Cleo, {INCLUDED_EDITOR_SEATS} Manager or Admin seats (in any mix) and unlimited Members.
             </p>
           </div>
           <div
@@ -134,7 +134,7 @@ export function PricingPlans() {
           })}
         </div>
         <p className="mt-6 leading-relaxed text-c-grey" aria-live="polite">
-          Each additional editor costs ${seatPrice} CAD per {annual ? "year" : "month"}. Prices exclude tax.
+          Each additional Manager or Admin seat costs ${seatPrice} CAD per {annual ? "year" : "month"}. Prices exclude tax.
         </p>
       </div>
     </section>
